@@ -26,9 +26,12 @@
                             <div class="card-body">
                                 <h5><%= blog.title %></h5>
                                 <p class="fg-2 text-truncate"><%= blog.body %></p>
-                                <% if (blog.createdBy?.name) { %>
-                                    <small class="fg-3">By <%= blog.createdBy.name %></small>
-                                <% } %>
+                            </div>
+                            <div class="card-footer d-flex justify-content-between align-items-center gap-2">
+                                <small class="fg-3 text-truncate">
+                                    <%= blog.createdBy?.name ? `By ${blog.createdBy.name}` : "" %>
+                                </small>
+                                <a href="/blog/<%= blog._id %>" class="btn-solid theme-primary btn-sm flex-shrink-0">View</a>
                             </div>
                         </div>
                     </div>

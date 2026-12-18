@@ -36,6 +36,19 @@ router.get("/add-new", requireAuth, (req, res) => {
   });
 });
 
+router.get("/:id", async (req, res) => {
+  try {
+    const blog = await Blog.findById(req.params.id).populate("createdBy", "name");
+    if (!blog) return res.redirect("/");
+    return res.render("blog", {
+      user: req.user,
+      blog,
+    });
+  } catch (error) {
+    return res.redirect("/");
+  }
+});
+
 router.post("/", requireAuth, (req, res) => {
   upload.single("coverImage")(req, res, async (err) => {
     if (err) {
