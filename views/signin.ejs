@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('./partials/head.ejs') %>
+    <title>Sign In</title>
+</head>
+<body>
+    <%- include('./partials/nav.ejs') %>
+
+    <div class="container mt-4">
+        <% if (locals.error) { %>
+            <div class="alert theme-danger" role="alert">
+                <%= locals.error %>
+            </div>
+        <% } %>
+
+        <form action="/user/signin" method="POST">
+            <div class="mb-3">
+                <label for="email" class="form-label">Email address</label>
+                <input type="email" class="form-control" id="email" name="email" required />
+            </div>
+            <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" class="form-control" id="password" name="password" required />
+            </div>
+            <button type="submit" class="btn-solid theme-primary">Sign In</button>
+        </form>
+    </div>
+
+    <%- include('./partials/scripts.ejs') %>
+</body>
+</html>
