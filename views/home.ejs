@@ -2,10 +2,43 @@
 <html lang="en">
 <head>
     <%- include('./partials/head.ejs') %>
-    <title>Home Page</title>
+    <title>Paper Plane</title>
 </head>
 <body>
     <%- include('./partials/nav.ejs') %>
+
+    <div class="container mt-4">
+        <h2 class="mb-4">Latest Blogs</h2>
+
+        <% if (locals.blogs && locals.blogs.length > 0) { %>
+            <div class="row row-cols-1 md:row-cols-3 lg:row-cols-4 g-4">
+                <% locals.blogs.forEach(blog => { %>
+                    <div class="col">
+                        <div class="card h-100">
+                            <% if (blog.coverImageURL) { %>
+                                <img
+                                    src="<%= blog.coverImageURL %>"
+                                    class="card-img-top object-fit-cover"
+                                    style="height: 200px;"
+                                    alt="<%= blog.title %>"
+                                />
+                            <% } %>
+                            <div class="card-body">
+                                <h5><%= blog.title %></h5>
+                                <p class="fg-2 text-truncate"><%= blog.body %></p>
+                                <% if (blog.createdBy?.name) { %>
+                                    <small class="fg-3">By <%= blog.createdBy.name %></small>
+                                <% } %>
+                            </div>
+                        </div>
+                    </div>
+                <% }) %>
+            </div>
+        <% } else { %>
+            <p class="fg-2">No blogs published yet.</p>
+        <% } %>
+    </div>
+
     <%- include('./partials/scripts.ejs') %>
 </body>
 </html>
