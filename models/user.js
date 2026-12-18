@@ -22,6 +22,15 @@ const userSchema = new Schema(
       type: String,
       required: true,
     },
+    profilePicture: {
+      type: String,
+      default: "/images/default.jpg",
+    },
+    role: {
+      type: String,
+      enum: ["user", "admin"],
+      default: "user",
+    },
   },
   { timestamps: true }
 );
