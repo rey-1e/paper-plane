@@ -7,6 +7,18 @@ router.get('/signin', (req, res) => {
     return res.render("signin");
 });
 
+router.post('/signin', async (req, res) => {
+    const { email, password } = req.body;
+    try {
+        await User.matchPassword(email, password);
+        return res.redirect("/");
+    } catch (error) {
+        return res.status(401).render("signin", {
+            error: "Incorrect Email or Password",
+        });
+    }
+});
+
 
 router.get('/signup', (req, res) => {
     return res.render("signup");

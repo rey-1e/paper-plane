@@ -45,6 +45,23 @@ userSchema.pre("save", function () {
   this.password = hashedPassword;
 });
 
+/** Verify user credentials by re-hashing the candidate password with the stored salt. */
+userSchema.static("matchPassword", async function (email, password) {
+  const normalizedEmail = String(email || "").trim().toLowerCase();
+  const user = await this.findOne({ email: normalizedEmail });
+  if (!user) throw new Error("User not found!");
+
+  const salt = user.salt;
+  const hashedPassword = user.password;
+  const userProvidedHash = scryptSync(String(password || ""), salt, 64).toString("hex");
+
+  if (hashedPassword !== userProvidedHash) {
+    throw new Error("Incorrect Password!");
+  }
+
+  return { ...user.toObject(), password: undefined, salt: undefined };
+});
+
 const User = model("user", userSchema);
 
 module.exports = User;
