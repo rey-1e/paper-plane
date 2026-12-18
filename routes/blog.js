@@ -3,6 +3,7 @@ const fs = require("fs");
 const path = require("path");
 const multer = require("multer");
 const Blog = require("../models/blog");
+const Comment = require("../models/comments");
 const { requireAuth } = require("../middlewares/authentication");
 
 const router = express.Router();
@@ -38,15 +39,36 @@ router.get("/add-new", requireAuth, (req, res) => {
 
 router.get("/:id", async (req, res) => {
   try {
-    const blog = await Blog.findById(req.params.id).populate("createdBy", "name");
+    const blog = await Blog.findById(req.params.id).populate("createdBy", "name profilePicture");
     if (!blog) return res.redirect("/");
+
+    const comments = await Comment.find({ blogId: req.params.id })
+      .sort({ createdAt: -1 })
+      .populate("createdBy", "name profilePicture");
+
     return res.render("blog", {
       user: req.user,
       blog,
+      comments,
     });
   } catch (error) {
     return res.redirect("/");
   }
+});
+
+router.post("/comment/:blogId", requireAuth, async (req, res) => {
+  const { content } = req.body;
+  if (!content?.trim()) {
+    return res.redirect(`/blog/${req.params.blogId}`);
+  }
+
+  await Comment.create({
+    content: content.trim(),
+    blogId: req.params.blogId,
+    createdBy: req.user._id,
+  });
+
+  return res.redirect(`/blog/${req.params.blogId}`);
 });
 
 router.post("/", requireAuth, (req, res) => {
