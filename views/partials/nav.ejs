@@ -23,20 +23,29 @@
           <li class="nav-item">
             <a class="nav-link active" aria-current="page" href="/">Home</a>
           </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#">Features</a>
-          </li>
-          <li class="nav-item">
-            <button class="nav-link" type="button" data-bs-toggle="menu" aria-expanded="false">
-              Dropdown
-            </button>
-            <div class="menu">
-              <a class="menu-item" href="#">Action</a>
-              <a class="menu-item" href="#">Another action</a>
-              <hr class="menu-divider" />
-              <a class="menu-item" href="#">Something else here</a>
-            </div>
-          </li>
+          <% if (locals.user) { %>
+            <li class="nav-item">
+              <a class="nav-link" href="/blog/add-new">Add Blog</a>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" type="button" data-bs-toggle="menu" aria-expanded="false">
+                <%= locals.user.name %>
+              </button>
+              <div class="menu">
+                <a class="menu-item" href="/user/logout">Logout</a>
+              </div>
+            </li>
+          <% } else { %>
+            <li class="nav-item">
+              <button class="nav-link" type="button" data-bs-toggle="menu" aria-expanded="false">
+                Dropdown
+              </button>
+              <div class="menu">
+                <a class="menu-item" href="/user/signin">Sign In</a>
+                <a class="menu-item" href="/user/signup">Sign Up</a>
+              </div>
+            </li>
+          <% } %>
         </ul>
       </div>
     </dialog>
