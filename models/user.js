@@ -1,5 +1,6 @@
 const { randomBytes, scryptSync } = require("crypto");
 const { Schema, model } = require("mongoose");
+const { createTokenForUser } = require("../services/authentication");
 
 const userSchema = new Schema(
   {
@@ -45,8 +46,8 @@ userSchema.pre("save", function () {
   this.password = hashedPassword;
 });
 
-/** Verify user credentials by re-hashing the candidate password with the stored salt. */
-userSchema.static("matchPassword", async function (email, password) {
+/** Verify user credentials and return a signed JWT for the matched user. */
+userSchema.static("matchPasswordAndReturnToken", async function (email, password) {
   const normalizedEmail = String(email || "").trim().toLowerCase();
   const user = await this.findOne({ email: normalizedEmail });
   if (!user) throw new Error("User not found!");
@@ -59,7 +60,8 @@ userSchema.static("matchPassword", async function (email, password) {
     throw new Error("Incorrect Password!");
   }
 
-  return { ...user.toObject(), password: undefined, salt: undefined };
+  const token = createTokenForUser(user);
+  return token;
 });
 
 const User = model("user", userSchema);
