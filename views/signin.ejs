@@ -8,8 +8,10 @@
     <%- include('./partials/nav.ejs') %>
 
     <div class="container mt-4">
+        <h2 class="mb-3">Sign In</h2>
+
         <% if (locals.error) { %>
-            <div class="alert theme-danger" role="alert">
+            <div class="alert theme-danger mb-3" role="alert">
                 <%= locals.error %>
             </div>
         <% } %>

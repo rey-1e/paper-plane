@@ -8,6 +8,14 @@
     <%- include('./partials/nav.ejs') %>
 
     <div class="container mt-4">
+        <h2 class="mb-3">Sign Up</h2>
+
+        <% if (locals.error) { %>
+            <div class="alert theme-danger mb-3" role="alert">
+                <%= locals.error %>
+            </div>
+        <% } %>
+
         <form action="/user/signup" method="POST">
             <div class="mb-3">
                 <label for="name" class="form-label">Full Name</label>
