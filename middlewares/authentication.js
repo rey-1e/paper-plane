@@ -20,6 +20,24 @@ function checkForAuthenticationCookie(cookieName) {
   };
 }
 
+/** Redirect unauthenticated visitors to the sign-in page. */
+function requireAuth(req, res, next) {
+  if (!req.user) {
+    return res.redirect("/user/signin");
+  }
+  return next();
+}
+
+/** Redirect already-authenticated users away from guest-only auth pages. */
+function redirectIfAuthenticated(req, res, next) {
+  if (req.user) {
+    return res.redirect("/");
+  }
+  return next();
+}
+
 module.exports = {
   checkForAuthenticationCookie,
+  requireAuth,
+  redirectIfAuthenticated,
 };

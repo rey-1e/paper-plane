@@ -1,13 +1,14 @@
 const express = require("express");
 const User = require("../models/user");
+const { redirectIfAuthenticated } = require("../middlewares/authentication");
 
 const router = express.Router();
 
-router.get("/signin", (req, res) => {
+router.get("/signin", redirectIfAuthenticated, (req, res) => {
   return res.render("signin");
 });
 
-router.post("/signin", async (req, res) => {
+router.post("/signin", redirectIfAuthenticated, async (req, res) => {
   const { email, password } = req.body;
 
   try {
@@ -20,19 +21,26 @@ router.post("/signin", async (req, res) => {
   }
 });
 
-router.get("/signup", (req, res) => {
+router.get("/signup", redirectIfAuthenticated, (req, res) => {
   return res.render("signup");
 });
 
-router.post("/signup", async (req, res) => {
+router.post("/signup", redirectIfAuthenticated, async (req, res) => {
   const { name, email, password } = req.body;
-  await User.create({
-    name,
-    email,
-    password,
-  });
-
-  return res.redirect("/user/signin");
+  try {
+    await User.create({
+      name,
+      email,
+      password,
+    });
+    return res.redirect("/user/signin");
+  } catch (error) {
+    const message =
+      error?.code === 11000
+        ? "An account with this email already exists."
+        : "Unable to create account. Please check your details.";
+    return res.status(400).render("signup", { error: message });
+  }
 });
 
 router.get("/logout", (req, res) => {
