@@ -7,14 +7,14 @@
 <body>
     <%- include('./partials/nav.ejs') %>
 
-    <div class="container mt-4">
-        <h2 class="mb-4">Latest Blogs</h2>
+    <div class="container px-3 md:px-4 my-5">
+        <h2 class="fw-semibold mb-4">Latest Blogs</h2>
 
         <% if (locals.blogs && locals.blogs.length > 0) { %>
-            <div class="row row-cols-1 md:row-cols-3 lg:row-cols-4 g-4">
+            <div class="row row-cols-1 md:row-cols-2 lg:row-cols-3 g-4">
                 <% locals.blogs.forEach(blog => { %>
                     <div class="col">
-                        <div class="card h-100">
+                        <div class="card h-100 shadow-sm">
                             <% if (blog.coverImageURL) { %>
                                 <img
                                     src="<%= blog.coverImageURL %>"
@@ -24,8 +24,8 @@
                                 />
                             <% } %>
                             <div class="card-body">
-                                <h5><%= blog.title %></h5>
-                                <p class="fg-2 text-truncate"><%= blog.body %></p>
+                                <h5 class="fw-semibold"><%= blog.title %></h5>
+                                <p class="fg-2 text-truncate mb-0"><%= blog.body %></p>
                             </div>
                             <div class="card-footer d-flex justify-content-between align-items-center gap-2">
                                 <small class="fg-3 text-truncate">

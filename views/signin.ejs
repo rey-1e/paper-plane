@@ -7,26 +7,34 @@
 <body>
     <%- include('./partials/nav.ejs') %>
 
-    <div class="container mt-4">
-        <h2 class="mb-3">Sign In</h2>
+    <div class="container px-3 md:px-4 my-5">
+        <div class="row justify-content-center">
+            <div class="col-12 md:col-8 lg:col-5">
+                <div class="card shadow-sm">
+                    <div class="card-body p-4">
+                        <h2 class="fw-semibold mb-3">Sign In</h2>
 
-        <% if (locals.error) { %>
-            <div class="alert theme-danger mb-3" role="alert">
-                <%= locals.error %>
-            </div>
-        <% } %>
+                        <% if (locals.error) { %>
+                            <div class="alert theme-danger mb-3" role="alert">
+                                <%= locals.error %>
+                            </div>
+                        <% } %>
 
-        <form action="/user/signin" method="POST">
-            <div class="mb-3">
-                <label for="email" class="form-label">Email address</label>
-                <input type="email" class="form-control" id="email" name="email" required />
+                        <form action="/user/signin" method="POST">
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email address</label>
+                                <input type="email" class="form-control" id="email" name="email" required />
+                            </div>
+                            <div class="mb-3">
+                                <label for="password" class="form-label">Password</label>
+                                <input type="password" class="form-control" id="password" name="password" required />
+                            </div>
+                            <button type="submit" class="btn-solid theme-primary w-100 mt-2">Sign In</button>
+                        </form>
+                    </div>
+                </div>
             </div>
-            <div class="mb-3">
-                <label for="password" class="form-label">Password</label>
-                <input type="password" class="form-control" id="password" name="password" required />
-            </div>
-            <button type="submit" class="btn-solid theme-primary">Sign In</button>
-        </form>
+        </div>
     </div>
 
     <%- include('./partials/scripts.ejs') %>
